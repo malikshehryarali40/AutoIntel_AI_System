@@ -185,7 +185,15 @@ def _about_screen() -> None:
 
 
 _initialize()
-st.markdown(f"<style>{(ROOT / 'assets/styles.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+# GitHub uploads may place the stylesheet at the repository root.
+# If neither layout has readable CSS, use Streamlit defaults instead of crashing.
+for stylesheet in (ROOT / "assets" / "styles.css", ROOT / "styles.css"):
+    try:
+        css = stylesheet.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        continue
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    break
 with st.sidebar:
     st.markdown("### AUTOINTEL AI")
     st.caption("Pakistan & international markets")
@@ -199,3 +207,4 @@ elif page == "History":
     _history_screen()
 else:
     _about_screen()
+
