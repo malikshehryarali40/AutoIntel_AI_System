@@ -20,7 +20,7 @@ import requests
 from streamlit.testing.v1 import AppTest
 from utils import Claim, ReportDraft, ResearchError, ResearchRequest, Source, assemble_report, render_report, safe_source_url, save_report
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 REQ = ResearchRequest.checked("Electric vehicle charging trends", "Electric vehicles", "Pakistan")
 NOW = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
 SETTINGS = load_settings(
